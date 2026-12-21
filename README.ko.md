@@ -1,5 +1,7 @@
 # envdrift-mcp
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-voni1004-png-envdrift-mcp-2d02eab7/badge.svg)](https://www.tensorblock.co/mcp/servers/github-voni1004-png-envdrift-mcp-2d02eab7)
+
 **AI 에이전트를 위한 무유출(Zero-Leak) 환경변수 게이트입니다.** `.env` / `.env.example` / 코드 간 드리프트와 환경변수 계약을 **시크릿 값을 절대 반환하지 않고** 검사합니다.
 
 AI 코딩 에이전트가 무엇이 설정돼 있는지 보려고 `.env`를 열면 그 안의 모든 시크릿이 모델 컨텍스트로 들어갑니다. `envdrift-mcp`는 파일을 로컬에서만 읽고 키 이름, 값 분류(`url`, `port`, `placeholder` 등), 마스킹된 길이, 구조화된 PASS/WARN/FAIL 결과만 돌려줍니다.
