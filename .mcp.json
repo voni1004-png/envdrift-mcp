@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "envdrift": {
+      "command": "uvx",
+      "args": [
+        "--from",
+        "git+https://github.com/voni1004-png/envdrift-mcp.git",
+        "envdrift-mcp"
+      ],
+      "env": {
+        "ENVDRIFT_ALLOWED_DIRS": "."
+      }
+    }
+  }
+}

@@ -1,0 +1,37 @@
+# envdrift-mcp
+
+> Zero-leak MCP server and CLI that checks .env / .env.example / code drift and environment variable contracts without ever returning secret values.
+
+## Install / Run
+- MCP (stdio), from GitHub: `uvx --from git+https://github.com/voni1004-png/envdrift-mcp.git envdrift-mcp`
+- CLI: `uvx --from git+https://github.com/voni1004-png/envdrift-mcp.git envdrift scan . --json`
+- Runtime: Python >= 3.10, dependency: mcp SDK only. No system binaries.
+
+## When an agent should call it
+- Before reading, printing, or summarizing any `.env*` file: call `env_inspect` instead.
+- After adding/removing environment variable usage in code, or before deployment: `env_scan_drift`.
+- When validating configuration types or required settings: `env_validate_contract`.
+- When comparing environments (example vs local, dev vs staging vs prod): `env_compare_envs`.
+- When documenting configuration for teammates: `env_sync_example` (dry-run first).
+
+## MCP Tools (5)
+1. `env_inspect(env_path, is_example?, check_hygiene=true, strict=false, verbose=false)`: key metadata without values, duplicates, empty values, BOM/newline issues, hygiene warnings.
+2. `env_scan_drift(project_dir='.', env_path?, example_path?, languages?, include_globs?, exclude_dirs?, ignore_keys?, fail_on_unused=false, strict=false, verbose=false)`: Python/JS/TS references vs env files.
+3. `env_validate_contract(env_path, contract_path, strict=false, verbose=false)`: JSON contract validation, pass/fail per key.
+4. `env_compare_envs(base_path, target_path, mode='subset_of_target', ...)`: key-set/class/placeholder comparison; value equality never revealed.
+5. `env_sync_example(source_env_path, example_path='.env.example', contract_path?, deleted_key_policy='comment_out', dry_run=true, allow_overwrite=false, ...)`: lossless example sync with placeholders.
+
+## Response envelope
+`schema_version`, `ok`, `status` (PASS/WARN/FAIL), `summary`, `issues[] {code, severity, location{file,line,key}, message, fix_hint}`, `data`, `next_action`, `truncated`. Lists capped at 20 by default (200 with `verbose=true`).
+
+## Codes
+- Security blocks: `ENV_S001` outside allowed dirs, `ENV_S002` traversal, `ENV_S003` symlink/junction, `ENV_S004` UNC/URL, `ENV_S005` reserved names/colons, `ENV_S006` control chars, `ENV_S007` size caps, `ENV_S008` overwrite blocked, `ENV_S009` unsafe regex, `ENV_S010` leak guard.
+- Errors: `ENV_E1xx` parse, `ENV_E2xx` drift, `ENV_E3xx` compare, `ENV_E4xx` contract, `ENV_E501` write failure.
+- Warnings: `ENV_W1xx` structure, `ENV_W2xx` drift, `ENV_W3xx` compare, `ENV_W4xx` contract, `ENV_W501` pending dry-run changes, `ENV_W6xx` secret hygiene.
+
+## Security
+Paths confined to `ENVDRIFT_ALLOWED_DIRS` (default CWD). Values are never returned; interpolation is never executed.
+
+## Links
+- Repository: https://github.com/voni1004-png/envdrift-mcp
+- Agent skill: skills/envdrift/SKILL.md
