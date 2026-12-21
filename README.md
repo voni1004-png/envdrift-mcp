@@ -1,6 +1,8 @@
 <!-- mcp-name: io.github.voni1004-png/envdrift-mcp -->
 # envdrift-mcp
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-voni1004-png-envdrift-mcp-2d02eab7/badge.svg)](https://www.tensorblock.co/mcp/servers/github-voni1004-png-envdrift-mcp-2d02eab7)
+
 [![envdrift-mcp on Glama](https://glama.ai/mcp/servers/voni1004-png/envdrift-mcp/badges/score.svg)](https://glama.ai/mcp/servers/voni1004-png/envdrift-mcp)
 
 **Zero-leak environment variable gate for AI agents.** Check `.env` / `.env.example` / code drift and env contracts **without ever returning secret values**.
